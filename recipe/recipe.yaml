@@ -1,5 +1,5 @@
 context:
-  version: "0.177.4"
+  version: "0.179.0"
 
 package:
   name: codex
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/openai/codex/archive/refs/tags/rust-v${{ version }}.tar.gz
-  sha256: d1e67f0f56911a1760bb3364e0e9b290cde570f2381974200a58d15c41656549
+  sha256: 98ef2037f59f44e1f2063ec21db3db1ea317a92c73aba212ee05a7d3227f6f57
   patches:
     - patches/0001-Set-recursion_limit-to-256-in-codex-chatgpt.patch
 
