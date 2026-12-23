@@ -14,6 +14,10 @@ if not defined CARGO_BUILD_TARGET (
     )
 )
 
+@rem Link the prebuilt sandboxed V8 pair instead of building it with Bazel
+set "RUSTY_V8_ARCHIVE=%SRC_DIR%\v8\rusty_v8.lib.gz"
+set "RUSTY_V8_SRC_BINDING_PATH=%SRC_DIR%\v8\src_binding.rs"
+
 @rem cargo-auditable compat
 sed -i.bak -e 's/"build",/"auditable","build",/g' scripts/codex_package/cargo.py
 @rem build
