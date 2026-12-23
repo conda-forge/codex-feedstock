@@ -12,6 +12,10 @@ if [[ ${OSTYPE} == "linux"* && "${build_platform:-}" != "${target_platform:-}" ]
   export OPENSSL_DIR="${PREFIX}"
 fi
 
+# Link the prebuilt sandboxed V8 pair instead of building it with Bazel
+export RUSTY_V8_ARCHIVE="${SRC_DIR}/v8/librusty_v8.a.gz"
+export RUSTY_V8_SRC_BINDING_PATH="${SRC_DIR}/v8/src_binding.rs"
+
 # cargo-auditable compat
 sed -i.bak -e 's/"build",/"auditable","build",/g' scripts/codex_package/cargo.py
 # build
